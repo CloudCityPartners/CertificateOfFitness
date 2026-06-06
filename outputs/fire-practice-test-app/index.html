@@ -8,53 +8,55 @@
   </head>
   <body>
     <main class="app-shell">
-      <section class="topbar" aria-label="Practice test controls">
-        <div>
+      <section id="setupPage" class="page setup-page">
+        <header class="setup-hero">
           <p class="eyebrow">FDNY Certificate of Fitness</p>
           <h1>P-99 Boiler Exam Practice</h1>
           <p class="subtitle">Train for the Low PSI Oil Burner Operator exam with questions covering combustion, oil circulation, piping, controls, hazards, inspections, and safety.</p>
-        </div>
-        <div class="summary" aria-live="polite">
-          <span id="answeredCount">0 answered</span>
-          <span id="scoreCount">0 correct</span>
-        </div>
+        </header>
+
+        <section class="control-band" aria-label="Test setup">
+          <label>
+            P-99 Topic
+            <select id="categorySelect"></select>
+          </label>
+          <label>
+            Mode
+            <select id="modeSelect">
+              <option value="exam">Exam</option>
+              <option value="study">Study</option>
+            </select>
+          </label>
+          <label>
+            Questions
+            <select id="questionCountSelect">
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="25">25</option>
+              <option value="35" selected>35 — Exam length</option>
+              <option value="50">50</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <button id="startBtn" class="primary-btn" type="button">Start Test →</button>
+        </section>
       </section>
 
-      <section class="control-band" aria-label="Test setup">
-        <label>
-          P-99 Topic
-          <select id="categorySelect"></select>
-        </label>
-        <label>
-          Mode
-          <select id="modeSelect">
-            <option value="exam">Exam</option>
-            <option value="study">Study</option>
-          </select>
-        </label>
-        <label>
-          Questions
-          <select id="questionCountSelect">
-            <option value="10">10</option>
-            <option value="15">15</option>
-            <option value="25">25</option>
-            <option value="35" selected>35 — Exam length</option>
-            <option value="50">50</option>
-            <option value="all">All</option>
-          </select>
-        </label>
-        <button id="startBtn" class="primary-btn" type="button">Start Test</button>
-      </section>
-
-      <section class="workspace">
-        <aside class="question-nav" aria-label="Question list">
-          <div class="module-visual" aria-hidden="true">
-            <span>Inspect</span>
-            <span>Alarm</span>
-            <strong>FD</strong>
-            <span>Sprinkler</span>
-            <span>Exit</span>
+      <section id="testPage" class="page test-page" hidden>
+        <header class="test-header">
+          <button id="backToSetupBtn" type="button">← Test Setup</button>
+          <div>
+            <p class="eyebrow">P-99 Practice Session</p>
+            <strong id="sessionLabel">All P99 Topics · Exam · 35 questions</strong>
           </div>
+          <div class="summary" aria-live="polite">
+            <span id="answeredCount">0 answered</span>
+            <span id="scoreCount">0 correct</span>
+          </div>
+        </header>
+
+        <section class="workspace">
+        <aside class="question-nav" aria-label="Question list">
           <div class="nav-heading">
             <strong>Questions</strong>
             <button id="resetBtn" class="icon-btn" type="button" aria-label="Reset test" title="Reset test">↻</button>
@@ -81,7 +83,7 @@
         </section>
 
         <aside class="results-panel" aria-label="Results">
-          <div class="panel-kicker">Smart Usage Insights</div>
+          <div class="panel-kicker">Smart Exam Insights</div>
           <div class="score-ring">
             <span id="scorePercent">0%</span>
             <small>score</small>
@@ -105,15 +107,16 @@
           <div class="mini-inbox" aria-label="Study reminders">
             <div>
               <span class="status-dot"></span>
-              <p><strong>Inspection drill ready</strong><small>Review missed items after each run</small></p>
+              <p><strong id="insightTitle">Practice in progress</strong><small id="insightDetail">Answer questions to generate an exam insight</small></p>
             </div>
             <div>
               <span class="status-dot amber"></span>
-              <p><strong>Question bank</strong><small>Starter set loaded</small></p>
+              <p><strong>Passing target: 70%</strong><small>35 questions in the official exam format</small></p>
             </div>
           </div>
           <p class="note">Questions are based on the January 2026 FDNY P-99 study material. Always check the FDNY website for the latest revision before your exam.</p>
         </aside>
+        </section>
       </section>
     </main>
 

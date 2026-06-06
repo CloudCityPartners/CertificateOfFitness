@@ -10,10 +10,14 @@ const state = {
 };
 
 const els = {
+  setupPage: document.querySelector("#setupPage"),
+  testPage: document.querySelector("#testPage"),
   categorySelect: document.querySelector("#categorySelect"),
   modeSelect: document.querySelector("#modeSelect"),
   questionCountSelect: document.querySelector("#questionCountSelect"),
   startBtn: document.querySelector("#startBtn"),
+  backToSetupBtn: document.querySelector("#backToSetupBtn"),
+  sessionLabel: document.querySelector("#sessionLabel"),
   resetBtn: document.querySelector("#resetBtn"),
   questionNav: document.querySelector("#questionNav"),
   questionNumber: document.querySelector("#questionNumber"),
@@ -32,7 +36,9 @@ const els = {
   remainingStat: document.querySelector("#remainingStat"),
   progressBar: document.querySelector("#progressBar"),
   reviewMissedBtn: document.querySelector("#reviewMissedBtn"),
-  showAllBtn: document.querySelector("#showAllBtn")
+  showAllBtn: document.querySelector("#showAllBtn"),
+  insightTitle: document.querySelector("#insightTitle"),
+  insightDetail: document.querySelector("#insightDetail")
 };
 
 function shuffle(items) {
@@ -79,7 +85,17 @@ function startTest() {
   state.filterMissed = false;
   state.mode = els.modeSelect.value;
 
+  els.sessionLabel.textContent = `${category} · ${state.mode === "exam" ? "Exam" : "Study"} · ${state.pool.length} questions`;
+  showPage("test");
   render();
+}
+
+function showPage(page) {
+  const isTest = page === "test";
+  els.setupPage.hidden = isTest;
+  els.testPage.hidden = !isTest;
+  document.body.classList.toggle("testing", isTest);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function currentQuestion() {
@@ -209,6 +225,17 @@ function renderStats() {
   els.progressBar.style.width = `${progress}%`;
   els.reviewMissedBtn.disabled = result.missed === 0;
   els.showAllBtn.disabled = !state.filterMissed;
+
+  if (result.answered === 0) {
+    els.insightTitle.textContent = "Practice in progress";
+    els.insightDetail.textContent = "Answer questions to generate an exam insight";
+  } else if (result.percent >= 70) {
+    els.insightTitle.textContent = "On passing pace";
+    els.insightDetail.textContent = `${result.percent}% across ${result.answered} answered question${result.answered === 1 ? "" : "s"}`;
+  } else {
+    els.insightTitle.textContent = "Review recommended";
+    els.insightDetail.textContent = `${70 - result.percent} points below the P-99 passing target`;
+  }
 }
 
 function renderButtons() {
@@ -307,6 +334,7 @@ function launchConfettiFromChoice(choiceIndex) {
 }
 
 els.startBtn.addEventListener("click", startTest);
+els.backToSetupBtn.addEventListener("click", () => showPage("setup"));
 els.resetBtn.addEventListener("click", startTest);
 els.submitBtn.addEventListener("click", submitAnswer);
 els.prevBtn.addEventListener("click", () => move(-1));
@@ -326,4 +354,4 @@ els.showAllBtn.addEventListener("click", () => {
 });
 
 buildCategorySelect();
-startTest();
+showPage("setup");
