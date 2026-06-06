@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>P-99 Low PSI Oil Burner Practice Exam</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Practice test controls">
+        <div>
+          <p class="eyebrow">FDNY Certificate of Fitness</p>
+          <h1>P-99 Boiler Exam Practice</h1>
+          <p class="subtitle">Train for the Low PSI Oil Burner Operator exam with questions covering combustion, oil circulation, piping, controls, hazards, inspections, and safety.</p>
+        </div>
+        <div class="summary" aria-live="polite">
+          <span id="answeredCount">0 answered</span>
+          <span id="scoreCount">0 correct</span>
+        </div>
+      </section>
+
+      <section class="control-band" aria-label="Test setup">
+        <label>
+          P-99 Topic
+          <select id="categorySelect"></select>
+        </label>
+        <label>
+          Mode
+          <select id="modeSelect">
+            <option value="exam">Exam</option>
+            <option value="study">Study</option>
+          </select>
+        </label>
+        <label>
+          Questions
+          <select id="questionCountSelect">
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="25">25</option>
+            <option value="35" selected>35 — Exam length</option>
+            <option value="50">50</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+        <button id="startBtn" class="primary-btn" type="button">Start Test</button>
+      </section>
+
+      <section class="workspace">
+        <aside class="question-nav" aria-label="Question list">
+          <div class="module-visual" aria-hidden="true">
+            <span>Inspect</span>
+            <span>Alarm</span>
+            <strong>FD</strong>
+            <span>Sprinkler</span>
+            <span>Exit</span>
+          </div>
+          <div class="nav-heading">
+            <strong>Questions</strong>
+            <button id="resetBtn" class="icon-btn" type="button" aria-label="Reset test" title="Reset test">↻</button>
+          </div>
+          <div id="questionNav" class="question-list"></div>
+        </aside>
+
+        <section class="test-panel" aria-label="Current question">
+          <div class="progress-wrap" aria-hidden="true">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <div class="question-meta">
+            <span id="questionNumber">Question 1</span>
+            <span id="questionCategory">General</span>
+          </div>
+          <h2 id="questionText">Choose Start Test to begin.</h2>
+          <div id="answerChoices" class="answer-grid"></div>
+          <div id="feedbackBox" class="feedback-box" hidden></div>
+          <div class="actions">
+            <button id="prevBtn" type="button">← Previous</button>
+            <button id="submitBtn" class="primary-btn" type="button">Submit Answer</button>
+            <button id="nextBtn" type="button">Next →</button>
+          </div>
+        </section>
+
+        <aside class="results-panel" aria-label="Results">
+          <div class="panel-kicker">Smart Usage Insights</div>
+          <div class="score-ring">
+            <span id="scorePercent">0%</span>
+            <small>score</small>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>Correct</dt>
+              <dd id="correctStat">0</dd>
+            </div>
+            <div>
+              <dt>Missed</dt>
+              <dd id="missedStat">0</dd>
+            </div>
+            <div>
+              <dt>Remaining</dt>
+              <dd id="remainingStat">0</dd>
+            </div>
+          </dl>
+          <button id="reviewMissedBtn" type="button">Review Missed</button>
+          <button id="showAllBtn" type="button">Show All</button>
+          <div class="mini-inbox" aria-label="Study reminders">
+            <div>
+              <span class="status-dot"></span>
+              <p><strong>Inspection drill ready</strong><small>Review missed items after each run</small></p>
+            </div>
+            <div>
+              <span class="status-dot amber"></span>
+              <p><strong>Question bank</strong><small>Starter set loaded</small></p>
+            </div>
+          </div>
+          <p class="note">Questions are based on the January 2026 FDNY P-99 study material. Always check the FDNY website for the latest revision before your exam.</p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="vendor/confetti.browser.min.js"></script>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
